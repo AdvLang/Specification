@@ -75,6 +75,7 @@ with a sign reading: ‘Cloakroom’.
         }
         <else> {
             It's too dark to see anything.
+            << -.crossed++ >>
         }>
 ---
 
