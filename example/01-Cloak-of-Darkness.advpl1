@@ -1,0 +1,96 @@
+#!/usr/env/advpli --required-version=0.2027.0
+
+# Cloak of Darkness
+---
+- Game:
+    - Date: 2027/12/06
+    - Version: 2027
+    - Name: Cloak of Darkness
+    - Description: |
+        A Cloak of Darkness is a short game,
+        set in an empty Opera House, where the goal
+        is to find and read a left-behind message.
+        The player wears a dark cloak, which must be
+        interacted with to reach the end scene.
+    - Authors:
+        - Roger Firth (Idea)
+        - Sara Tasche (Implementation)
+	- Scoring: 0..3
+- Player:
+    - Wearing:
+        - Cloak:
+            - Noun: cloak, coat
+            - Verb: black, velvet, light-absorbent
+            - Description: A light-absorbing black velvet cloak.
+---
+
+On a cold, rainy and stormy evening, you seek shelter.
+Luckily for you, there’s an [old opera house: Opera House] here.
+
+
+## Foyer
+---
+- Room:
+    - Noun: opera, house
+    - Verb: old, empty
+- Exits:
+    - North: Exit
+    - South: Bar
+    - West:  Cloakroom
+- On-Goto Exit: |
+    Why should you go back outside?
+    You’ve only just arrived, and it’s wet and cold out there.
+    You’d rather have a look around here than set foot outside.
+---
+
+The lights are on, but the opera house seems to be deserted
+– at least you were lucky enough to find the door open, so you
+can wait out the rain here.
+
+At the southern end, you’ll see a sign
+above the door to a [[Bar.lit ? 'well-lit' : 'dark']] room; it says: ‘Bar’.
+
+To the west there is a passageway
+with a sign reading: ‘Cloakroom’.
+
+
+## Bar
+---
+- Room:
+    - Variables:
+        - lit     = false
+        - crossed = 0
+    - Description: |
+        <<Bar.lit> {
+            You can see a varnished wooden bar.
+            In front of it are typical bar stools.
+            The ceiling light bathes the room in a warm, cosy glow.
+
+            You see sawdust on the floor.
+
+            <<Bar.crossed in> {
+                0..2: It says: ‘You win!’   <<Game.Won++>>
+                   3: It says: ‘You loose!’
+            }>
+        }
+        <else> {
+            It's too dark to see anything.
+        }>
+---
+
+
+## Cloakroom
+---
+- Room:
+    - Variables:
+        - has-cloak = false
+    - Description: |
+        A simple cloakroom, but there are no
+        rakes hanging on the walls; except for one.
+
+        <<has-cloak>>
+        Your black cloak is hanging on it.
+    - Actions:
+        - Hang the cloak on the hook
+            ((hang-cloak: -.has-cloak++, Bar.lit++))
+---
