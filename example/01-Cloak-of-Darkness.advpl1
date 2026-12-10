@@ -1,6 +1,8 @@
 #!/usr/env/advpli --required-version=0.2027.0
 
 # Cloak of Darkness
+// This is a comment
+
 ---
 - Game:
     - Date: 2027/12/06
@@ -25,7 +27,7 @@
 ---
 
 On a cold, rainy and stormy evening, you seek shelter.
-Luckily for you, there’s an [old opera house: Opera House] here.
+Luckily for you, there's an [old opera house: Opera House] here.
 
 
 ## Foyer
@@ -39,19 +41,19 @@ Luckily for you, there’s an [old opera house: Opera House] here.
     - West:  Cloakroom
 - On-Goto Exit: |
     Why should you go back outside?
-    You’ve only just arrived, and it’s wet and cold out there.
-    You’d rather have a look around here than set foot outside.
+    You've only just arrived, and it's wet and cold out there.
+    You'd rather have a look around here than set foot outside.
 ---
 
 The lights are on, but the opera house seems to be deserted
 – at least you were lucky enough to find the door open, so you
 can wait out the rain here.
 
-At the southern end, you’ll see a sign
-above the door to a [[Bar.lit ? 'well-lit' : 'dark']] room; it says: ‘Bar’.
+At the southern end, you'll see a sign
+above the door to a [[Bar.lit ? 'well-lit' : 'dark']] room; it says: 'Bar'.
 
 To the west there is a passageway
-with a sign reading: ‘Cloakroom’.
+with a sign reading: 'Cloakroom'.
 
 
 ## Bar
@@ -69,8 +71,8 @@ with a sign reading: ‘Cloakroom’.
             You see sawdust on the floor.
 
             <<Bar.crossed in> {
-                0..2: It says: ‘You win!’   <<Game.Won++>>
-                   3: It says: ‘You loose!’
+                0..2: It says: 'You win!'   <<Game.Won++>>
+                   3: It says: 'You loose!'
             }>
         }
         <else> {

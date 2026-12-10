@@ -1,0 +1,32 @@
+#!/usr/env/advpli --required-version=0.2027.0
+%main
+
+// This is a comment
+
+
+import <Game>					// Built-in
+import Player	from ./advpl2	// Always relative!
+import Entities from ./advpl2	// ...
+import Rooms	from ./advpl2	// Same here.
+
+
+impl Game:
+    @ID      = {FFA...FFA} // Omitted
+    @Date    = 2027/12/10
+    @Version = 2027
+    @Name    = Cloak of Darkness
+    @Desc    = '''
+    ____A Cloak of Darkness is a short game,
+        set in an empty Opera House, where the goal
+        is to find and read a left-behind message.
+        The player wears a dark cloak, which must be
+        interacted with to reach the end scene.
+    '''
+    @Authors = [
+        Roger Firth: Idea,
+        Sara Tasche: Implementation,
+    ]
+    @Scoring = 0..3
+    @Player:       Player::Player
+    @StartingRoom: Rooms::Foyer
+end;

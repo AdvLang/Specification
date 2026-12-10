@@ -1,0 +1,26 @@
+
+%module called Player
+
+
+impl Player as Player // as ... is optional if the name is the same as the abstract Entity (here 'Player')
+    @Wearing = [Cloak]
+    @Desc    = That's you
+end
+
+impl Cloak as Wearable, Usable
+    @Noun = [cloak, coat]
+    @Verb = [black, velvet, light-absorbent]
+    @Desc = A light-absorbing black velvet cloak.
+
+
+    @-can-be-used-with(Item $item) bool ->      // This implementation is MANDATORY
+        if $item is a Hook
+        then return true
+        else return false
+        end
+    end
+
+    @-can-be-weared-by(Entity $entity) bool ->  // This implementation is MANDATORY
+        return ($entity is a Player)
+    end
+end
